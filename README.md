@@ -1,6 +1,6 @@
 # Field Day Review
 
-Field Day Review is a local field-sales analytics dashboard for reviewing planned visits alongside GPS-recorded routes. It helps managers explore detected stops, territory status, visit outcomes, and gaps in GPS coverage.
+Field Day Review is a field-sales analytics dashboard for reviewing planned visits alongside GPS-recorded routes. It helps managers explore detected stops, territory status, visit outcomes, and gaps in GPS coverage.
 
 [Open the hosted demo](https://fieldsalesanalytics-gx98bxar7p5uo6qbv8a4ew.streamlit.app/) (availability depends on the deployment).
 
@@ -8,7 +8,7 @@ Field Day Review is a local field-sales analytics dashboard for reviewing planne
 
 - Review a selected field day, its planned leads, and detected visits.
 - View GPS routes, leads, detected stops, and the assigned territory on an interactive map.
-- Highlight missed and unplanned visits, out-of-territory stops, and long GPS gaps.
+- Highlight missed and unplanned visits, out-of-territory stops, unmatched stops, and long GPS gaps.
 - Explore daily, weekly, per-lead, and hourly summaries.
 - Download daily and lead-level summaries as CSV files.
 - Generate reproducible synthetic data for demonstrations without using real employee location data.
@@ -26,14 +26,14 @@ Requires Python 3.11 or newer.
 
 3. Install dependencies and start the dashboard.
 
-   Windows PowerShell:
+   **Windows PowerShell**
 
    ```powershell
    .\.venv\Scripts\python.exe -m pip install -r requirements.txt
    .\.venv\Scripts\python.exe -m streamlit run app.py
    ```
 
-   macOS or Linux:
+   ### macOS or Linux
 
    ```bash
    .venv/bin/python -m pip install -r requirements.txt
@@ -71,14 +71,14 @@ These are heuristic estimates, not proof of a representative's exact route or ac
 
 The app stores records in a local SQLite database named `sales.db` beside the source files by default. To use a different database, set `SALES_DB_PATH` before starting the app.
 
-Windows PowerShell:
+### Windows PowerShell
 
 ```powershell
 $env:SALES_DB_PATH = "$PWD\local-data\sales.db"
 .\.venv\Scripts\python.exe -m streamlit run app.py
 ```
 
-macOS or Linux:
+### macOS or Linux
 
 ```bash
 export SALES_DB_PATH="$PWD/local-data/sales.db"
