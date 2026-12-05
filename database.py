@@ -4,6 +4,7 @@ database.py
 Single source of truth for the SQLite schema.
 """
 
+<<<<<<< HEAD
 import os
 import sqlite3
 from pathlib import Path
@@ -18,6 +19,14 @@ DB_PATH = Path(
 
 def get_connection():
     DB_PATH.parent.mkdir(parents=True, exist_ok=True)
+=======
+import sqlite3
+
+DB_PATH = "sales.db"
+
+
+def get_connection():
+>>>>>>> d4cd2ce076dbbb594345bd73a20f8b9a0e0f114e
     return sqlite3.connect(DB_PATH)
 
 
